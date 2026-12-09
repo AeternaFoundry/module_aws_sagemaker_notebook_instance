@@ -50,7 +50,7 @@ EOT
         v.instance_metadata_service_configuration == null || (v.instance_metadata_service_configuration.minimum_instance_metadata_service_version == null || (contains(["1", "2"], v.instance_metadata_service_configuration.minimum_instance_metadata_service_version)))
       )
     ])
-    error_message = "must be one of: 1, 2"
+    error_message = "must be one of: \"1\", \"2\""
   }
   validation {
     condition = alltrue([
@@ -58,7 +58,7 @@ EOT
         v.platform_identifier == null || (can(regex("^(notebook-al1-v1|notebook-al2-v1|notebook-al2-v2|notebook-al2-v3|notebook-al2023-v1)$", v.platform_identifier)))
       )
     ])
-    error_message = ""
+    error_message = "must match ^(notebook-al1-v1|notebook-al2-v1|notebook-al2-v2|notebook-al2-v3|notebook-al2023-v1)$"
   }
   # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
